@@ -1,0 +1,84 @@
+#include<iostream>
+#include<string>
+using namespace std;
+int main(){
+	int university_total=0,uni_avg,department,pass=0,fail=0,section,student,subject,marks,average, total;
+	int total_students=0;
+	char grade;
+	average=0;
+	for(department=1;department<=3;department++)
+	{
+		for(section=1;section<=4;section++)
+		{
+			for(student=1;student<=5;student++)
+			{
+				total=0;
+				cout<<"Department="<<department<<endl<<"section="<<section<<endl<<"student id="<<student<<endl;
+				for(subject=1;subject<=4;subject++){
+				cout<<"Enter marks of subject "<<subject<<"(0-100)"<<endl;
+				cin>>marks;
+				while(marks<0||marks>100){
+					cout<<"Invalid marks! Enter again\n";
+					cin>>marks;
+					
+				
+				
+				
+				}
+				total= total+marks;
+			}
+			average= total/ 4;
+			university_total= university_total + total;
+			total_students++;
+			if (average>=90)
+			grade='A+';
+			else if(average>=80 && average<90)
+			grade='A';
+			else if (average>=70&&average<80)
+			grade='B';
+			else if (average>=60&&average<70)
+			grade='C';
+			else if (average>=50&&average<60)
+			grade='D';
+			else 
+			grade='F';
+			cout<<"RESULT : \n";
+			cout<<"DEPARTMENT : "<<department<<endl;
+			cout<<" SECTION : "<<section<<endl;
+			cout<<"STUDENTS : "<<student<<endl;
+			cout<<"TOTAL MARKS : "<<total<<endl;
+			cout<<"MY AVERAGE WAS : "<<average<<endl;
+			if (average >=90){
+			cout<<"A+\n";}
+			else {
+			cout<<"Your Grade : "<<grade;}
+		
+		}
+		if(average>=50)
+		{
+			cout<<"Status: Passed"<<endl;
+			pass++;
+		}
+		else
+		{
+			cout<<"Status: Failed"<<endl;
+			fail++;
+		}
+
+	
+	
+}
+}
+
+ uni_avg=university_total/(total_students*4);
+cout<<"TOTAL OF UNIVERSITY IS : ";
+cout<<"Total students are : "<<total_students<<endl;
+
+cout<<"Number of passed students are : "<<pass<<endl;
+cout<<"number of failed students are : "<<fail<<endl;
+cout<<"average of university : "<<uni_avg<<endl;
+
+return 0 ;
+
+
+}
